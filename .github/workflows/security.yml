@@ -17,8 +17,11 @@ permissions:
 jobs:
   scan:
     # Pinned to a commit (Dependabot keeps it current).
-    uses: LiftbridgeLabs/.github/.github/workflows/security-scan.yml@ead0198752a5d39a283ed4699215967dadb22816 # main, 2026-10-28
+    uses: LiftbridgeLabs/.github/.github/workflows/security-scan.yml@4e717030c482dbb1fa7b67f14c40160a39af7a9e # main, 2026-12-22
     with:
       pip-requirements: "requirements.txt"
+      # What the image contains, Debian packages included: a fresh build, and the published one weekly.
+      dockerfiles: "Dockerfile"
+      docker-images: "liftbridgelabs/mediamender:latest"
     secrets:
       DISCORD_WEBHOOK: ${{ secrets.ALERTS_DISCORD_WEBHOOK }}
