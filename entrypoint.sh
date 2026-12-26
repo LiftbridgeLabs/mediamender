@@ -41,4 +41,7 @@ if [ "${MEDIAMENDER_ROLE:-controller}" = "repair-worker" ]; then
 fi
 
 # Drop privileges and run the app
-exec gosu "${PUID}:${PGID}" "$@"
+# (setpriv leaves HOME alone, so point it at the user's own, not root's)
+HOME=$(getent passwd "${PUID}" | cut -d: -f6)
+export HOME="${HOME:-/}"
+exec setpriv --reuid "${PUID}" --regid "${PGID}" --clear-groups -- "$@"
